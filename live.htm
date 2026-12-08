@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073b2a">
+    <meta name="description" content="Watch De Overcomers Schools live. Visit the school page for livestream updates and broadcast information.">
+    <title>De Overcomers Schools Live</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --green: #073b2a;
+            --green-light: #10583d;
+            --gold: #f2c14e;
+            --ink: #17231d;
+            --muted: #647168;
+            --paper: #f5f7f3;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+        header {
+            background: var(--green);
+            color: #fff;
+            padding: 18px 24px;
+        }
+        .header-inner, main, footer .footer-inner {
+            width: min(1080px, 100%);
+            margin: 0 auto;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand { margin: 0; font-size: 1.1rem; letter-spacing: .02em; }
+        nav a { color: #fff; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        main { padding: 54px 24px 64px; }
+        .intro { max-width: 700px; margin: 0 auto 30px; text-align: center; }
+        .eyebrow {
+            color: var(--green-light);
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        h1 { margin: 8px 0 12px; color: var(--green); font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1; }
+        .intro p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+        .player-card {
+            overflow: hidden;
+            border: 1px solid #dfe6df;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 16px 42px rgb(19 47 30 / 9%);
+        }
+        .player {
+            display: grid;
+            min-height: 300px;
+            aspect-ratio: 16 / 9;
+            place-items: center;
+            padding: 24px;
+            background: #101914;
+            color: #fff;
+            text-align: center;
+        }
+        .player iframe { width: 100%; height: 100%; min-height: 300px; border: 0; }
+        .placeholder { max-width: 520px; }
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgb(255 255 255 / 28%);
+            border-radius: 999px;
+            padding: 5px 12px;
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+        }
+        .live-badge::before { width: 9px; height: 9px; border-radius: 50%; background: #fb5a55; content: ""; }
+        .placeholder h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+        .placeholder p { margin: 0; color: #d0d8d2; }
+        .details { padding: 22px 26px; }
+        .details h2 { margin: 0 0 6px; color: var(--green); font-size: 1.15rem; }
+        .details p { margin: 0; color: var(--muted); }
+        .notice {
+            margin-top: 20px;
+            border-left: 4px solid var(--gold);
+            border-radius: 4px;
+            background: #fff8e6;
+            padding: 14px 16px;
+            color: #4a422e;
+        }
+        footer { background: var(--green); color: #e7eee9; padding: 18px 24px; text-align: center; }
+        footer p { margin: 0; }
+        @media (max-width: 600px) {
+            .header-inner { align-items: flex-start; flex-direction: column; }
+            main { padding: 38px 16px 48px; }
+            .player { min-height: 230px; }
+            .player iframe { min-height: 230px; }
+            .details { padding: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <p class="brand">De Overcomers Schools</p>
+            <nav aria-label="Main navigation"><a href="index.htm">Home</a></nav>
+        </div>
+    </header>
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <div class="eyebrow">School Broadcast</div>
+            <h1 id="page-title">De Overcomers Schools Live</h1>
+            <p>Join our school community for live events, assemblies, celebrations, and important broadcasts.</p>
+        </section>
+        <section class="player-card" aria-label="Live broadcast">
+            <div class="player" id="player">
+                <div class="placeholder">
+                    <span class="live-badge">LIVE STREAM</span>
+                    <h2>Broadcast details coming soon</h2>
+                    <p>The school’s livestream has not been connected yet. Please check back when the next broadcast is announced.</p>
+                </div>
+            </div>
+            <div class="details">
+                <h2>About the broadcast</h2>
+                <p>When a stream is available, it will appear here. For event times and viewing information, please contact De Overcomers Schools.</p>
+            </div>
+        </section>
+        <aside class="notice">
+            <strong>For the school website administrator:</strong> Add the official YouTube livestream embed URL in the <code>streamEmbedUrl</code> setting at the bottom of this file to show the video player. Use the school’s own channel URL.
+        </aside>
+    </main>
+    <footer><p>&copy; <span id="year"></span> De Overcomers Schools</p></footer>
+    <script>
+        // Replace the empty value with the school's official YouTube embed URL when available.
+        // Example format: https://www.youtube-nocookie.com/embed/VIDEO_ID
+        const streamEmbedUrl = "";
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        if (streamEmbedUrl) {
+            const parsedUrl = new URL(streamEmbedUrl);
+            const allowedHosts = ["www.youtube-nocookie.com", "www.youtube.com"];
+            if (parsedUrl.protocol === "https:" && allowedHosts.includes(parsedUrl.hostname)) {
+                const iframe = document.createElement("iframe");
+                iframe.src = parsedUrl.href;
+                iframe.title = "De Overcomers Schools live broadcast";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                iframe.allowFullscreen = true;
+                document.getElementById("player").replaceChildren(iframe);
+            }
+        }
+    </script>
+</body>
+</html>
